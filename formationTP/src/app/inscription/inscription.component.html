@@ -1,0 +1,374 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--
+### Formulaires
+Ajoutez formulaire d'inscription à une formation. Utilisez la validation de formulaire pour vous assurer que les données saisies sont correctes.
+
+### Formulaire d'inscription
+Le formulaire d'inscription doit contenir les champs suivants (tous les champs sont obligatoires) :
+- **Nom** :
+    - Pas de chiffres
+    - Au moins 2 caractères
+- **Prénom** :
+    - Pas de chiffres
+    - Au moins 2 caractères
+- **Courriel** :
+    - Validation pour s'assurer que c'est un format d'adresse courriel valide
+- **Confirmer le courriel** :
+    - Doit correspondre au courriel
+- **Adresse (Canada ou États-Unis)** :
+    - **Numéro civique** : Doit être un nombre
+    - **Rue** : Texte de plus de 10 caractères
+    - **Ville** : Texte de plus de 5 caractères
+    - **Province (Canada)** : Sélection dans une liste déroulante, l'utilisateur doit choisir une valeur valide
+    - **Pays** : Sélection avec Canada ou États-Unis (par défaut sur "Canada")
+    - **Code postal (Canada)** : Doit respecter le format des codes postaux canadiens
+    - **État (US)** : Sélection dans une liste déroulante
+    - **Zip (US)** : Numéro de 5 chiffres
+- **Liste déroulante des formations disponibles** (sélection multiple possible)
+- **Bouton s'inscrire** :
+    - Doit être désactivé tant que le formulaire n'est pas valide
+
+> [!important] Pour les champs de sélection (select), il est possible d'utiliser des contrôles CDK. Assurez-vous que la validation est bien effectuée.
+-->
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()" >
+    
+        <div>
+            <label for="lastname">Nom</label>
+            <input matInput type="text" id="lastname" name="lastname"
+                formControlName="lastname">
+            @if(profileForm.get('lastname')?.invalid &&
+            profileForm.get('lastname')?.touched) {
+            <div>
+                @if(profileForm.get('lastname')?.errors?.['required']) {
+                    <div class="text-danger">
+                <small>Le nom est requis.</small></div>
+                }
+                @if(profileForm.get('lastname')?.errors?.['minlength']) {
+                    <div class="text-danger">
+                <small>Le nom doit contenir au moins 2 caractères.</small></div>
+                }
+
+            </div>
+            }
+        </div>
+    
+    
+        <div>
+            <label for="firstname">Prénom</label>
+            <input type="text" id="firstname" name="firstname"
+                formControlName="firstname">
+            @if(profileForm.get('firstname')?.invalid &&
+            profileForm.get('firstname')?.touched) {
+            <div>
+                @if(profileForm.get('firstname')?.errors?.['required']) {
+                    <div class="text-danger">
+                <small>Le prénom est requis.</small></div>
+                }
+                @if(profileForm.get('firstname')?.errors?.['minlength']) {
+                    <div class="text-danger">
+                <small>Le prénom doit contenir au moins 2 caractères.</small></div>
+                }
+
+            </div>
+            }
+        </div>
+    
+    
+        <div>
+            <label for="email">Email</label>
+            <input matinput type="text" id="email" name="email"
+                formControlName="email">
+            @if(profileForm.get('email')?.invalid &&
+            profileForm.get('email')?.touched) {
+            <div>
+                @if(profileForm.get('email')?.errors?.['required']) {
+                    <div class="text-danger">
+                <small>L'email est requis.</small></div>
+                }
+                @if(profileForm.get('email')?.errors?.['email']) {
+                    <div class="text-danger">
+                <small>L'email doit être valide.</small></div>
+                }
+
+            </div>
+            }
+        </div>
+    
+    
+        <div>
+            <label for="emailConfirm">Confirmer Email</label>
+            <input matInput type="text" id="emailConfirm" name="emailConfirm"
+                formControlName="emailConfirm">
+            @if(profileForm.get('emailConfirm')?.invalid &&
+            profileForm.get('emailConfirm')?.touched){
+            <div>
+                @if(profileForm.get('emailConfirm')?.errors?.['required']) {
+                    <div class="text-danger">
+                        <small>La confirmation est requis.</small>
+                    </div>
+                }
+                @if(profileForm.get('emailConfirm')?.errors?.['checkEmail']) {
+                    <div class="text-danger">
+                        <small>Ceci doit être la même chose que l'email.</small>
+                    </div>
+                }
+
+            </div>
+            }
+        </div>
+    
+    <!-- **Numéro civique** : Doit être un nombre
+    - **Rue** : Texte de plus de 10 caractères
+    - **Ville** : Texte de plus de 5 caractères
+    - **Province (Canada)** : Sélection dans une liste déroulante, l'utilisateur doit choisir une valeur valide
+    - **Pays** : Sélection avec Canada ou États-Unis (par défaut sur "Canada")
+    - **Code postal (Canada)** : Doit respecter le format des codes postaux canadiens
+    - **État (US)** : Sélection dans une liste déroulante
+    - **Zip (US)** : Numéro de 5 chiffres-->
+    
+        
+            <h5>Adresse</h5>
+            
+            <div>
+                <label for="numCivique">Numéro civique</label>
+                <input matInput type="text" id="numCivique" name="numCivique" formControlName="numCivique"
+                    placeholder="Entrez une adresse">
+
+                @if(profileForm.get('numCivique')?.invalid && 
+                profileForm.get('numCivique')?.touched) {
+                
+                    @if(profileForm.get('numCivique')?.errors?.['required']) {
+                        <div class="text-danger">
+                            <small>Le numéro civique est requis.</small>
+                        </div>
+                    }
+                    @if(profileForm.get('numCivique')?.errors?.['pattern']) {
+                        <div class="text-danger">
+                            <small>Le numéro civique doit être un nombre.</small>
+                        </div>
+                    }
+                }
+            </div>
+        
+        
+            <div>
+                <label for="Rue">Rue</label>
+                <input matInput type="text" id="Rue" name="Rue" formControlName="Rue"
+                    placeholder="Entrez une adresse">
+
+                @if(profileForm.get('Rue')?.invalid && 
+                profileForm.get('Rue')?.touched) {
+                
+                    @if(profileForm.get('Rue')?.errors?.['required']) {
+                        <div class="text-danger">
+                            <small>La rue est requise.</small>
+                        </div>
+                    }
+                    @if ( profileForm.get('Rue')?.errors?.['minLength']) {
+                        <div class="text-danger">
+                            <small>Le nom de la rue doit être plus que 10 caractères.</small>
+                        </div>
+                    }
+                }
+            </div>
+        
+        
+            <div>
+                <label for="Ville">Ville</label>
+                <input matInput type="text" id="Ville" name="Ville" formControlName="Ville"
+                    placeholder="Entrez une adresse">
+
+                @if(profileForm.get('Ville')?.invalid && 
+                profileForm.get('Ville')?.touched) {
+                
+                    @if(profileForm.get('Ville')?.errors?.['required']) {
+                        <div class="text-danger">
+                            <small>La ville est requise.</small>
+                        </div>
+                    }
+                    @if ( profileForm.get('Ville')?.errors?.['minLength']) {
+                        <div class="text-danger">
+                            <small>Le nom de la ville doit être plus que 10 caractères.</small>
+                        </div>
+                    }
+                }
+            </div>
+        
+        
+            <div [formGroup]="paysForm" (change)="change()">
+                <label for="Pays">Pays</label>
+                <select name="Pays" formControlName="pays" (change)="lis()">
+                    <option value="Canada" selected="true">Canada</option>
+                    <option value="USA">USA</option>
+                </select>
+            </div>
+        
+           
+            @if (this.paysForm.value.pays == "Canada" || insurance) {
+                <div [formGroup]="provinceForm">
+                    <label for="Province">Province</label>
+                    <select name="Province" formControlName="province" (change)="prov()">
+                        <option value="Alberta">Alberta</option>
+                        <option value="Colombie-Britannique">Colombie-Britannique</option>
+                        <option value="Ile-du-Prince-Édouard">Île-du-Prince-Édouard</option>
+                        <option value="Manitoba">Manitoba</option>
+                        <option value="Nouveau-Brunswick">Nouveau-Brunswick</option>
+                        <option value="Nouvelle-Écosse">Nouvelle-Écosse</option>
+                        <option value="Ontario">Ontario</option>
+                        <option value="Quebec">Québec</option>
+                        <option value="Saskatchewan">Saskatchewan</option>
+                        <option value="Terre-Neuve-et-Labrador">Terre-Neuve-et-Labrador</option>
+                    </select>
+                </div>
+                @if(provinceError) {
+                    <div class="text-danger">
+                        <small>Une province doit être choisit.</small>
+                    </div>
+                }
+                <div>
+                    <label for="codePost">Code postal</label>
+                    <input matInput type="text" id="codePost" name="codePost" formControlName="codePost"
+                        placeholder="Entrez une adresse">
+
+                    @if(profileForm.get('codePost')?.invalid && 
+                    profileForm.get('codePost')?.touched) {
+                    
+                        @if(profileForm.get('codePost')?.errors?.['required']) {
+                            <div class="text-danger">
+                                <small>Le code postal est requis.</small>
+                            </div>
+                        }
+                        @if(profileForm.get('codePost')?.errors?.['pattern']) {
+                            <div class="text-danger">
+                                <small>Le code postal n'est pas valide.</small>
+                            </div>
+                        }
+                    }
+                </div>
+                }
+
+                @if (this.paysForm.value.pays == "USA") {
+                    <div>
+                        
+                        <div [formGroup]="etatForm">
+                            <label for="Etat">État</label>
+                            <select name="Etat" formControlName="etat" (change)="eta()">
+                                <option value="Alabama">Alabama</option>
+                                <option value="Alaska">Alaska</option>
+                                <option value="Arizona">Arizona</option>
+                                <option value="Arkansas">Arkansas</option>
+                                <option value="California">California</option>
+                                <option value="Colorado">Colorado</option>
+                                <option value="Connecticut">Connecticut</option>
+                                <option value="Delaware">Delaware</option>
+                                <option value="Florida">Florida</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Hawaii">Hawaii</option>
+                                <option value="Idaho">Idaho</option>
+                                <option value="Illinois">Illinois</option>
+                                <option value="Indiana">Indiana</option>
+                                <option value="Iowa">Iowa</option>
+                                <option value="Kansas">Kansas</option>
+                                <option value="Kentucky">Kentucky</option>
+                                <option value="Louisiana">Louisiana</option>
+                                <option value="Maine">Maine</option>
+                                <option value="Maryland">Maryland</option>
+                                <option value="Massachusetts">Massachusetts</option>
+                                <option value="Michigan">Michigan</option>
+                                <option value="Minnesota">Minnesota</option>
+                                <option value="Mississippi">Mississippi</option>
+                                <option value="Missouri">Missouri</option>
+                                <option value="Montana">Montana</option>
+                                <option value="Nebraska">Nebraska</option>
+                                <option value="Nevada">Nevada</option>
+                                <option value="New Hampshire">New Hampshire</option>
+                                <option value="New Jersey">New Jersey</option>
+                                <option value="New Mexico">New Mexico</option>
+                                <option value="New York">New York</option>
+                                <option value="North Carolina">North Carolina</option>
+                                <option value="North Dakota">North Dakota</option>
+                                <option value="Ohio">Ohio</option>
+                                <option value="Oklahoma">Oklahoma</option>
+                                <option value="Oregon">Oregon</option>
+                                <option value="Pennsylvania">Pennsylvania</option>
+                                <option value="Rhode Island">Rhode Island</option>
+                                <option value="South Carolina">South Carolina</option>
+                                <option value="South Dakota">South Dakota</option>
+                                <option value="Tennessee">Tennessee</option>
+                                <option value="Texas">Texas</option>
+                                <option value="Utah">Utah</option>
+                                <option value="Vermont">Vermont</option>
+                                <option value="Virginia">Virginia</option>
+                                <option value="Washington">Washington</option>
+                                <option value="West Virginia">West Virginia</option>
+                                <option value="Wisconsin">Wisconsin</option>
+                                <option value="Wyoming">Wyoming</option>
+                                <option value="District of Columbia">District of Columbia</option>
+                                <option value="American Samoa">American Samoa</option>
+                                <option value="Guam">Guam</option>
+                                <option value="Northern Mariana Islands">Northern Mariana Islands</option>
+                                <option value="Puerto Rico">Puerto Rico</option>
+                                <option value="United States Minor Outlying Islands">United States Minor Outlying Islands</option>
+                                <option value="Virgin Islands, U.S.">Virgin Islands, U.S.</option>
+                            </select>
+                        </div>
+                    
+                        @if(etaterror) {
+                            <div class="text-danger">
+                                <small>Un etat doit être choisit.</small>
+                            </div>
+                        }
+                    
+                </div>
+                <div>
+                    <label for="addresse">Zip</label>
+                    <input matInput type="text" id="Zip" name="Zip" formControlName="Zip"
+                        placeholder="Entrez le Zip">
+
+                    @if(profileForm.get('Zip')?.invalid && 
+                    profileForm.get('Zip')?.touched) {
+                    
+                        @if(profileForm.get('Zip')?.errors?.['required']) {
+                            <div class="text-danger">
+                                <small>Le Zip est requis.</small>
+                            </div>
+                        }
+                        @if(profileForm.get('Zip')?.errors?.['pattern']) {
+                            <div class="text-danger">
+                                <small>Le Zip doit etre un nombre.</small>
+                            </div>
+                        }
+                        @if(profileForm.get('Zip')?.errors?.['minLength'] || profileForm.get('Zip')?.errors?.['maxLength']) {
+                            <div class="text-danger">
+                                <small>Le Zip doit être 5 de long.</small>
+                            </div>
+                        }
+                    }
+                </div>
+            }
+
+
+
+        
+
+        <div>
+            <label for="formations" >Formation</label>
+            <div>
+                @for (formation of formations; track $index) {
+                        <div>
+                            <input type="checkbox" id="{{ $index }}" value="{{ $index }}" (change)="onCheckChange($any($event))">
+                            <label for="{{ $index }}">{{ formation.nom }}</label>
+                        </div>
+                    }
+            </div>
+            @if(formationselect.length == 0 && formClicked) {
+                    <div class="text-danger">
+                        <small>une option doit être cochée.</small>
+                    </div>
+                    }
+            <button type="submit">Soumettre</button>
+        </div>
+    
+    </form>
